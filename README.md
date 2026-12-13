@@ -79,6 +79,8 @@ Vision(
 
 ### In an agent spec (YAML)
 
+YAML specs need PyYAML: `pip install "pydantic-ai-slim[spec]"`.
+
 ```yaml
 model: openai:gpt-5-mini
 capabilities:
