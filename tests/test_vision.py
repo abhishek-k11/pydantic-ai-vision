@@ -220,3 +220,18 @@ def test_default_detector_is_yolo_and_lazy() -> None:
     detector = vision._detector
     assert isinstance(detector, YOLODetector)
     assert detector._model is None  # nothing loaded until the first detection
+
+
+def test_agent_spec_builds_vision(tmp_path: Path) -> None:
+    spec = {
+        'model': 'test',
+        'capabilities': [
+            {'LocalWorkspace': {'working_dir': str(tmp_path)}},
+            {'Vision': {'model': 'yolo11s.pt', 'max_people_per_zone': 8}},
+        ],
+    }
+    agent = Agent.from_spec(spec, custom_capability_types=[Vision])
+    vision = next(c for c in agent.root_capability.capabilities if isinstance(c, Vision))
+    assert isinstance(vision.detector, YOLODetector)
+    assert vision.detector.model_name == 'yolo11s.pt'
+    assert vision.max_people_per_zone == 8
