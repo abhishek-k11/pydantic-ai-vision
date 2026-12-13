@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-vision"
+version = "0.1.0"
+description = "Computer-vision tools for Pydantic AI agents: detect objects, count people and analyse crowd density with YOLO."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Abhishek Kumar" }]
+keywords = ["pydantic-ai", "ai-agents", "computer-vision", "yolo", "object-detection", "crowd-analytics", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic-ai-slim>=2.81",
+    "pillow>=10.1",
+]
+
+[project.optional-dependencies]
+yolo = ["ultralytics>=8.3"]
+
+[project.urls]
+Homepage = "https://github.com/abhishek-k11/pydantic-ai-vision"
+Issues = "https://github.com/abhishek-k11/pydantic-ai-vision/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydantic_ai_vision"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
